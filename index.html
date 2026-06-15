@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TourIA</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:linear-gradient(135deg,#2196F3,#00BCD4);
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+input{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+button{
+background:#2196F3;
+color:white;
+border:none;
+padding:12px;
+border-radius:10px;
+margin-top:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1976D2;
+}
+
+img{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌍 TourIA</h1>
+<p>Explora países y planifica tus viajes</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔎 Buscar país</h2>
+<input id="buscar" placeholder="Ejemplo: España">
+<button onclick="buscarPais()">Buscar</button>
+<div id="resultado"></div>
+</div>
+
+<div class="card">
+<h2>❤️ Favorito</h2>
+<button onclick="verFavorito()">Ver favorito</button>
+<div id="favorito"></div>
+</div>
+
+</div>
+
+<script>
+
+const paises = {
+
+"españa":{
+capital:"Madrid",
+idioma:"Español",
+moneda:"Euro",
+atractivo:"Sagrada Familia",
+curioso:"España tiene más de 8.000 km de costa.",
+itinerario:"Madrid → Barcelona → Sevilla"
+},
+
+"francia":{
+capital:"París",
+idioma:"Francés",
+moneda:"Euro",
+atractivo:"Torre Eiffel",
+curioso:"Es el país más visitado del mundo.",
+itinerario:"París → Lyon → Niza"
+},
+
+"japón":{
+capital:"Tokio",
+idioma:"Japonés",
+moneda:"Yen",
+atractivo:"Monte Fuji",
+curioso:"Tiene más de 6.800 islas.",
+itinerario:"Tokio → Kioto → Osaka"
+},
+
+"panamá":{
+capital:"Ciudad de Panamá",
+idioma:"Español",
+moneda:"Balboa / Dólar",
+atractivo:"Canal de Panamá",
+curioso:"Une dos océanos.",
+itinerario:"Canal → Casco Viejo → San Blas"
+},
+
+"méxico":{
+capital:"Ciudad de México",
+idioma:"Español",
+moneda:"Peso Mexicano",
+atractivo:"Chichén Itzá",
+curioso:"Tiene 35 sitios Patrimonio Mundial.",
+itinerario:"CDMX → Cancún → Chichén Itzá"
+},
+
+"estados unidos":{
+capital:"Washington D.C.",
+idioma:"Inglés",
+moneda:"Dólar",
+atractivo:"Gran Cañón",
+curioso:"Tiene 63 parques nacionales.",
+itinerario:"Nueva York → Las Vegas → Gran Cañón"
+},
+
+"canadá":{
+capital:"Ottawa",
+idioma:"Inglés y Francés",
+moneda:"Dólar Canadiense",
+atractivo:"Cataratas del Niágara",
+curioso:"Tiene más lagos que cualquier país.",
+itinerario:"Toronto → Ottawa → Vancouver"
+},
+
+"brasil":{
+capital:"Brasilia",
+idioma:"Portugués",
+moneda:"Real",
+atractivo:"Cristo Redentor",
+curioso:"Posee gran parte del Amazonas.",
+itinerario:"Río → São Paulo → Amazonas"
+},
+
+"argentina":{
+capital:"Buenos Aires",
+idioma:"Español",
+moneda:"Peso Argentino",
+atractivo:"Glaciar Perito Moreno",
+curioso:"Es el octavo país más grande del mundo.",
+itinerario:"Buenos Aires → Mendoza → Patagonia"
+},
+
+"colombia":{
+capital:"Bogotá",
+idioma:"Español",
+moneda:"Peso Colombiano",
+atractivo:"Cartagena",
+curioso:"Es uno de los países más biodiversos.",
+itinerario:"Bogotá → Medellín → Cartagena"
+},
+
+"perú":{
+capital:"Lima",
+idioma:"Español",
+moneda:"Sol",
+atractivo:"Machu Picchu",
+curioso:"Tiene una de las maravillas del mundo.",
+itinerario:"Lima → Cusco → Machu Picchu"
+},
+
+"chile":{
+capital:"Santiago",
+idioma:"Español",
+moneda:"Peso Chileno",
+atractivo:"Desierto de Atacama",
+curioso:"Es uno de los países más largos del mundo.",
+itinerario:"Santiago → Atacama → Patagonia"
+},
+
+"italia":{
+capital:"Roma",
+idioma:"Italiano",
+moneda:"Euro",
+atractivo:"Coliseo",
+curioso:"Tiene más sitios UNESCO que cualquier país.",
+itinerario:"Roma → Florencia → Venecia"
+},
+
+"alemania":{
+capital:"Berlín",
+idioma:"Alemán",
+moneda:"Euro",
+atractivo:"Puerta de Brandeburgo",
+curioso:"Tiene más de 20.000 castillos.",
+itinerario:"Berlín → Múnich → Hamburgo"
+},
+
+"reino unido":{
+capital:"Londres",
+idioma:"Inglés",
+moneda:"Libra Esterlina",
+atractivo:"Big Ben",
+curioso:"El metro de Londres es el más antiguo.",
+itinerario:"Londres → Manchester → Edimburgo"
+},
+
+"china":{
+capital:"Pekín",
+idioma:"Chino Mandarín",
+moneda:"Yuan",
+atractivo:"Gran Muralla",
+curioso:"La Gran Muralla mide más de 21.000 km.",
+itinerario:"Pekín → Shanghái → Xi'an"
+},
+
+"corea del sur":{
+capital:"Seúl",
+idioma:"Coreano",
+moneda:"Won",
+atractivo:"Palacio Gyeongbokgung",
+curioso:"Es líder mundial en internet.",
+itinerario:"Seúl → Busan → Jeju"
+},
+
+"australia":{
+capital:"Canberra",
+idioma:"Inglés",
+moneda:"Dólar Australiano",
+atractivo:"Ópera de Sídney",
+curioso:"Tiene más canguros que personas.",
+itinerario:"Sídney → Melbourne → Cairns"
+},
+
+"egipto":{
+capital:"El Cairo",
+idioma:"Árabe",
+moneda:"Libra Egipcia",
+atractivo:"Pirámides de Giza",
+curioso:"Las pirámides tienen más de 4.500 años.",
+itinerario:"El Cairo → Luxor → Asuán"
+},
+
+"india":{
+capital:"Nueva Delhi",
+idioma:"Hindi e Inglés",
+moneda:"Rupia India",
+atractivo:"Taj Mahal",
+curioso:"Es el país más poblado del mundo.",
+itinerario:"Delhi → Agra → Jaipur"
+}
+
+};
+
+function buscarPais(){
+
+let nombre=document.getElementById("buscar").value.trim().toLowerCase();
+
+let p=paises[nombre];
+
+if(!p){
+document.getElementById("resultado").innerHTML="<h3>País no encontrado</h3>";
+return;
+}
+
+document.getElementById("resultado").innerHTML=`
+<h3>${nombre.toUpperCase()}</h3>
+<p><b>Capital:</b> ${p.capital}</p>
+<p><b>Idioma:</b> ${p.idioma}</p>
+<p><b>Moneda:</b> ${p.moneda}</p>
+<p><b>Atractivo:</b> ${p.atractivo}</p>
+<p><b>Dato curioso:</b> ${p.curioso}</p>
+<p><b>Itinerario:</b> ${p.itinerario}</p>
+<button onclick="guardarFavorito('${nombre}')">Guardar favorito</button>
+`;
+}
+
+function guardarFavorito(nombre){
+localStorage.setItem("favorito",nombre);
+alert("Favorito guardado");
+}
+
+function verFavorito(){
+
+let fav=localStorage.getItem("favorito");
+
+document.getElementById("favorito").innerHTML=
+fav ? "❤️ "+fav.toUpperCase() : "No tienes favoritos.";
+}
+
+</script>
+
+</body>
+</html>
